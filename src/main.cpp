@@ -1,6 +1,6 @@
 #include "utils.h"
 
-void doWork(const cv::Mat& mask_img, const cv::Mat& color_img, cv::Mat& result)
+void processCommonColorCalculation(const cv::Mat& mask_img, const cv::Mat& color_img, cv::Mat& result)
 {
     // Конвертуємо зображення маски у відтінки сірого, щоб залишити лише 1 канал
     cv::Mat mask_gray, mask_bin;
@@ -54,20 +54,16 @@ int main()
     auto start = std::chrono::high_resolution_clock::now();
 
     cv::Mat result(color_img.size(), color_img.type());
-    doWork(mask_img, color_img, result);
+    processCommonColorCalculation(mask_img, color_img, result);
 
     // Рахуємо різницю в мілісекундах і визначаємо час роботи основного алгоритму
     auto end = std::chrono::high_resolution_clock::now();
     auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
 
-    std::cout << "Image processing took " << duration.count() << "ms" << std::endl;
+    std::cout << "Image processing took " << duration.count() << " ms." << std::endl;
+    std::cout << "The resulting image filename is <" << std::string(OUTPUT_IMAGE_PATH) << ">." << std::endl;
 
-    /*
-      cv::imshow("Res", result);
-      cv::waitKey(0);
-    */
-
-    cv::imwrite(OUPTUT_PATH, result);
+    cv::imwrite(OUTPUT_IMAGE_PATH, result);
 
     return 0;
 }

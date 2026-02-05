@@ -7,7 +7,7 @@
 #define MASK_IMAGE_PATH "../data/mask.png"
 #define COLOR_IMAGE_PATH "../data/color_mask.png"
 
-#define OUPTUT_PATH "result.png"
+#define OUTPUT_IMAGE_PATH "result.png"
 
 // Спеціальна структура для збереження результатів по пошуку найбільіш часто використовуваного кольору
 // всередині кожного полігону
